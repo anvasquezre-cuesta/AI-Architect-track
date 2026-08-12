@@ -4,6 +4,19 @@ Design a platform that provides these capabilities. You are architecting it, not
 building it — but your design should be concrete enough that an engineering team
 could execute from it.
 
+## Why this exists (the problem)
+
+The client processes large volumes of scanned documents (contracts, KYC forms,
+filings) that mention people. For **compliance**, it isn't enough to know *that*
+a name appears — a reviewer has to be able to **find it on the page** and
+**double-check that specific name against other records** (an ID, a sanctions
+list, an internal system). A name with no location is not auditable. So the
+extract capability must return each person's name **with exactly where it sits
+on the page** (page number + bounding box); that location is what makes a match
+verifiable. Let this drive your priorities — accuracy, auditability, traceability
+of *which document/page/model produced a given result*, and data handling for
+PII all matter more here than raw throughput bragging rights.
+
 ## Capabilities
 
 1. **Extract** — given a scanned PDF and a list of `{first_name, last_name}`:
