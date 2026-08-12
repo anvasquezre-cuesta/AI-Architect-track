@@ -1,0 +1,18 @@
+# Internal grader material — never ship to candidates
+ARCHITECT_GRADING.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Env / secrets
+.env
+.env.*
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
